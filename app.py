@@ -1,7 +1,3 @@
-"""
-app.py  –  Fake News Detector
-Powered by DuckDuckGo Search  +  Wikipedia  +  Google Gemini 3.5 Flash Lite
-"""
 
 import textwrap
 
@@ -11,18 +7,12 @@ from duckduckgo_search import DDGS
 from google import genai
 from google.genai import types as genai_types
 
-# ---------------------------------------------------------------------------
-# Page config
-# ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="Fake News Detector",
     page_icon="🔎",
     layout="centered",
 )
 
-# ---------------------------------------------------------------------------
-# Global CSS
-# ---------------------------------------------------------------------------
 st.markdown(
     """
     <style>
@@ -50,9 +40,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------------------------------------------------------------------
-# Sidebar — API key
-# ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("## 🔎 Fake News Detector")
     st.divider()
@@ -66,15 +53,9 @@ with st.sidebar:
         "[🔑 Get a free API key at Google AI Studio](https://aistudio.google.com/app/apikey)"
     )
 
-# ---------------------------------------------------------------------------
-# Main header
-# ---------------------------------------------------------------------------
 st.title("Fake News Detector")
 st.divider()
 
-# ---------------------------------------------------------------------------
-# Input
-# ---------------------------------------------------------------------------
 claim = st.text_area(
     "Paste news here",
     height=120,
@@ -84,9 +65,6 @@ claim = st.text_area(
 
 check_clicked = st.button("Check News", type="primary", use_container_width=True)
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 
 def ddg_search(query: str, max_results: int = 6) -> list[dict]:
     try:
@@ -152,9 +130,6 @@ def call_gemini(api_key: str, claim: str, evidence: str) -> str:
     return response.text.strip().upper()
 
 
-# ---------------------------------------------------------------------------
-# Main verification flow
-# ---------------------------------------------------------------------------
 if check_clicked:
     claim_text = claim.strip()
 
